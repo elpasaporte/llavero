@@ -1,0 +1,50 @@
+---
+version: "2"
+linters:
+  default: all
+  disable:
+    # Deprecated names: with `default: all` the old linter runs beside its
+    # replacement and reports everything twice.
+    - exhaustruct
+    - gomodguard
+    - wsl
+    - depguard # needs a curated allowlist; turn it on when one exists
+    - gomodguard_v2 # same reason as depguard
+    - noinlineerr # `if err := f(); err != nil` keeps err scoped to its check, as Go style does
+    - varnamelen # short receiver and loop names are idiomatic Go
+    - wsl_v5 # whitespace rules produce more churn than signal
+  settings:
+    exhaustruct_v5:
+      # Library option structs are meant to be filled in part.
+      ignore-patterns:
+        - ^github\.com/urfave/cli/v3\..+$
+    revive:
+      rules:
+        - name: exported
+          arguments: ["checkPrivateReceivers", "disableStutteringCheck"]
+        - name: package-comments
+        - name: var-naming
+    wrapcheck:
+      # llavero's own packages already say what failed in their errors.
+      ignore-package-globs:
+        - github.com/elpasaporte/llavero/internal/*
+      ignore-sigs:
+        - .Errorf(
+        - errors.New(
+        - errors.Unwrap(
+        - errors.Join(
+        - .Wrap(
+        - .Wrapf(
+  exclusions:
+    rules:
+      # cgo rewrites each C call into a pointer check that compares a value
+      # with itself; the code as written has no such comparison.
+      - path: internal/infra/macos/macos_darwin\.go
+        linters: [gocritic]
+        text: dupSubExpr
+      # The same rewrite puts returns where nlreturn sees no blank line.
+      - path: internal/infra/macos/macos_darwin\.go
+        linters: [nlreturn]
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0

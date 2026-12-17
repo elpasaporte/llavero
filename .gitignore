@@ -1,0 +1,13 @@
+/llavero
+/dist/
+*.test
+*.out
+coverage.*
+.DS_Store
+/.idea
+/.vscode
+
+# Key handles and keys belong in ~/.ssh of one Mac, never here.
+*_ecdsa_sk
+*_ecdsa_sk.pub
+*.key
