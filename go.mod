@@ -4,7 +4,7 @@ go 1.27
 
 require (
 	github.com/carlmjohnson/versioninfo v0.22.5
-	github.com/urfave/cli/v3 v3.15.2
+	github.com/urfave/cli/v3 v3.16.2
 	golang.org/x/term v0.49.0
 )
 
