@@ -139,7 +139,7 @@ func writeHandle(file string, handle, public []byte) error {
 		return fmt.Errorf("write the handle: %w", err)
 	}
 
-	if err := os.WriteFile(file+".pub", public, publicFile); err != nil {
+	if err := os.WriteFile(file+".pub", public, publicFile); err != nil { //nolint:gosec // a public key is not a secret
 		return fmt.Errorf("write the public key: %w", err)
 	}
 
